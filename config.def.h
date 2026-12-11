@@ -36,13 +36,11 @@ static const Rule rules[] = {
 	/* class      instance    title       tags mask     isfloating   monitor */
 	{ "Gimp",     NULL,       NULL,       0,            1,           -1 },
 	{ "Firefox",  NULL,       NULL,       1 << 8,       0,           -1 },
-    {  "qutebrowser",     "floating",        NULL,  0,     1,  -1  },
-    {  "floating",     NULL,        NULL,  0,     1,  -1  },
-    {  "float",        NULL,        NULL,  0,     1,  -1  },
+	{ "xdg-desktop-portal-gtk",  NULL,       NULL,       1 << 8,       0,           -1 },
     {  "mpv",          "float",     NULL,  0,     1,  -1  },
-    {  "mpv",          "floating",  NULL,  0,     1,  -1  },
     {  "feh",          "float",     NULL,  0,     1,  -1  },
-    {  "zoom",         NULL,        NULL,  0,     1,  -1  },
+    {  "float",           NULL,     NULL,  0,     1,  -1  },
+    {  "zoom",          NULL,        NULL,  0,     1,  -1  },
     {  "Zotero",         "Alert",        NULL,  0,     1,  -1  },
 };
 
@@ -77,27 +75,26 @@ static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", dmenufont,
 static const char *dmenulauncher[] = { "dmenu_launcher", "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_silver, "-sf", col_gray1, NULL };
 static const char *dmenuoneliners[] = { "dmenu_oneliners", "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_silver, "-sf", col_gray1, NULL };
 static const char *dmenubrowserseach[] = { "dmenu_browsersearch", "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_silver, "-sf", col_gray1, NULL };
-static const char *dmenubookmarks[] = { "dmenu_bookmark", "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_silver, "-sf", col_gray1, NULL };
-static const char *dmenuopenfile[] = { "dmenu_openfile", "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_silver, "-sf", col_gray1, NULL };
-static const char *dmenubibtex[] = { "dmenu_bibtex", "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_silver, "-sf", col_gray1, NULL };
-static const char *dmenussh[] = { "dmenu_ssh", "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_silver, "-sf", col_gray1, NULL };
+/* static const char *dmenubookmarks[] = { "dmenu_bookmark", "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_silver, "-sf", col_gray1, NULL }; */
+/* static const char *dmenuopenfile[] = { "dmenu_openfile", "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_silver, "-sf", col_gray1, NULL }; */
+/* static const char *dmenubibtex[] = { "dmenu_bibtex", "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_silver, "-sf", col_gray1, NULL }; */
+/* static const char *dmenussh[] = { "dmenu_ssh", "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_silver, "-sf", col_gray1, NULL }; */
 static const char *dmenusysact[] = { "dmenu_sysact", "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_silver, "-sf", col_gray1, NULL };
 static const char *dmenucharmap[] = { "dmenu_charmap", "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_silver, "-sf", col_gray1, NULL };
-static const char *dmenuclipcat[] = { "/usr/bin/clipcat-menu", "--dmenu-extra-arguments", "-fn", dmenufont, "-nb", col_gray1, "-nf", col_gray3, "-sb", col_silver, "-sf", col_gray1, NULL };
 static const char *sbstatus[] = { "sb-status", NULL };
 static const char *termcmd[]  = { "st", NULL };
-static const char *termcmdfloat[]  = { "st","-c","floating","-g","100x22+0-200", NULL };
+static const char *termcmdfloat[]  = { "st","-c","float","-g","100x22+0-200", NULL };
 
 #include <X11/XF86keysym.h>
 static Key keys[] = {
 	/* modifier                     key        function        argument */
-	{ MODKEY,                       XK_a,      spawn,          {.v = dmenubookmarks } },
+	/* { MODKEY,                       XK_a,      spawn,          {.v = dmenubookmarks } }, */
 	{ MODKEY,                       XK_s,      spawn,          {.v = dmenubrowserseach } },
 	{ MODKEY|ShiftMask,             XK_s,      spawn,          {.v = sbstatus } },
 	{ MODKEY,                       XK_d,      spawn,          {.v = dmenulauncher } },
 	{ MODKEY|ShiftMask,             XK_d,      spawn,          {.v = dmenuoneliners } },
-	{ MODKEY,                       XK_p,      spawn,          {.v = dmenuopenfile } },
-	{ MODKEY|ShiftMask,             XK_p,      spawn,          {.v = dmenubibtex } },
+	/* { MODKEY,                       XK_p,      spawn,          {.v = dmenuopenfile } }, */
+	/* { MODKEY|ShiftMask,             XK_p,      spawn,          {.v = dmenubibtex } }, */
 	{ MODKEY,                       XK_End,    spawn,          {.v = dmenusysact } },
 	{ MODKEY|ShiftMask,             XK_k,      spawn,          {.v = dmenucharmap } },
 	{ MODKEY,                       XK_Return, spawn,          {.v = termcmd } },
@@ -146,8 +143,8 @@ static Key keys[] = {
 	{ 0, XF86XK_AudioForward,	    spawn,		SHCMD("mpc seek +10") },
 	{ 0, XF86XK_AudioMicMute,	    spawn,		SHCMD("pactl set-source-mute @DEFAULT_SOURCE@ toggle") },
     // Brightness
-	{ 0, XF86XK_MonBrightnessUp,	spawn,		SHCMD("change-screen-brightness -inc 5") },
-	{ 0, XF86XK_MonBrightnessDown,	spawn,		SHCMD("change-screen-brightness -dec 5") },
+	{ 0, XF86XK_MonBrightnessUp,	spawn,		SHCMD("change-screen-brightness 10%+") },
+	{ 0, XF86XK_MonBrightnessDown,	spawn,		SHCMD("change-screen-brightness 10%-") },
     // System
 	{ 0, XF86XK_PowerOff,		    spawn,		SHCMD("sysact") },
 	{ 0,                            XK_Print,	spawn,	   SHCMD("flameshot gui") },
